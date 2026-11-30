@@ -29,7 +29,7 @@ Tài liệu đầy đủ của hệ giao diện. Bản tóm tắt ở [giao-dien
 
   Mỗi màn hình chỉ có **một** nút chàm chính.
 - **Giá màu đen** `--fg-price` (`#1A1A1A`), đậm 700, luôn qua component `Price`. Không tô giá bằng màu thương hiệu.
-- **Ảnh sản phẩm nằm trên ô nền xám nhạt** `--bg-subtle` (`#F5F5F5`) với `mix-blend-mode: multiply`.
+- **Ảnh sản phẩm nằm trên ô nền xám nhạt** `--bg-subtle` (`#F5F5F5`) với `mix-blend-mode: multiply`. Hai trường hợp (§9.34): **ảnh demo** phủ kín ô (`object-fit: cover`, không padding), lề quanh sản phẩm nằm sẵn trong ảnh, ảnh nền màu (xám, tối) tô kín cả ảnh bằng màu nền đó nên ô chỉ có một màu nền; **ảnh `imageUrl` từ API** (mọi tỉ lệ) giữ `contain` và lề của ô để không cắt mất sản phẩm.
 - **Trang danh sách nền trắng** (chốt 13/10/2026): vùng giữa header và footer của `/products` nền `--bg-surface`; lưới thẻ không khung, ô ảnh xám `--bg-subtle` nổi trên nền trắng (trên nền xám ô ảnh sẽ chìm). Các trang khác giữ nền `--bg-canvas`.
 - **Khối sản phẩm không có khung** (chốt 11/10/2026, bản mẫu 9, theo ảnh tham khảo của Hoàng): tiêu đề và hàng thẻ nằm thẳng trên nền trang xám; mỗi **thẻ** là một ô trắng bo 12px có viền mảnh. Bóng chỉ dùng cho thứ nổi lên (thẻ khi rê chuột, nút tròn, menu, hộp thoại) và hàng 2 của header.
 
@@ -47,7 +47,7 @@ Bảng màu chàm (chốt 11/10/2026). Cột "Tương phản" là tỉ lệ WCAG
 | `--bg-surface-raised` | `#FAFAFA` | Ô tìm kiếm trên header, ô nhập, nút phụ, hàng lẻ của bảng thông số |
 | `--bg-surface-pressed` | `#EEEEEE` | Nhấn, hover của nút phụ |
 | `--bg-chrome` | `#4338CA` | **Header hàng 1 và footer** (chữ trắng 7,90) |
-| `--bg-chrome-strong` | `#3730A3` | Nút "Danh mục" trên header, nút menu trên điện thoại (chữ trắng 9,93) |
+| `--bg-chrome-strong` | `#3730A3` | Nút menu "Danh mục" trên header dưới 1280px (chữ trắng 9,93) |
 | `--bg-chrome-hover` | `rgba(255,255,255,.12)` | Hover của nút trên header |
 | `--bg-primary` / `-hover` / `-pressed` | `#4F46E5` / `#4338CA` / `#3730A3` | Nút chính; hover và nhấn **tối đi** (chữ trắng 6,29 / 7,90 / 9,93) |
 | `--bg-primary-tint` / `-tint-2` | `#EEF2FF` / `#E0E7FF` | Hover của mục menu và link nav; ô icon (`-tint-2`), mục đang chọn |
@@ -93,8 +93,7 @@ Bảng màu chàm (chốt 11/10/2026). Cột "Tương phản" là tỉ lệ WCAG
 | Token | Giá trị | Dùng ở đâu |
 |---|---|---|
 | `--gradient-brand` | `linear-gradient(135deg, #1E1B4B 0%, #3730A3 35%, #4F46E5 70%, #22D3EE 100%)` | **Chỉ** hero trang chủ. Chữ trắng chỉ đặt trên khoảng 60% phía tối (trái, trên) |
-| `--gradient-logo` | `linear-gradient(135deg, #C7D2FE, #FFFFFF)` | Ô logo trên header và footer |
-| `--hero-ink` | `#1E1B4B` | Chữ của nút trắng trên hero, icon trong ô logo |
+| `--hero-ink` | `#1E1B4B` | Chữ của nút trắng trên hero |
 
 ## 3. Chữ
 
@@ -138,7 +137,7 @@ Hay dùng nhất: **8** (giữa các ô ở hàng đầu trang chủ, gap trong 
 |---|---|---|
 | `--radius-md` | 4px | Nhãn, badge, ô icon trong menu danh mục |
 | `--radius-lg` | 8px | **Nút, ô nhập, mục menu, ô icon** |
-| `--radius-btn` | 10px | Nút trên header (Danh mục, Đơn hàng, Đăng nhập, Giỏ hàng) |
+| `--radius-btn` | 10px | Nút trên header (nút menu, Đơn hàng, Đăng nhập, Giỏ hàng) |
 | `--radius-xl` | 12px | **Thẻ sản phẩm**, menu danh mục, hero, ô thông tin, ô "Thường mua kèm" |
 | `--radius-2xl` | 16px | Hộp thoại, menu tài khoản, ô trạng thái rỗng |
 | `--radius-full` | 9999px | **Ô tìm kiếm** (viên thuốc), nút tìm tròn, chip, nút tròn, nhãn tròn |
@@ -222,7 +221,7 @@ Quy tắc:
 
 - Icon: **`lucide-react`**, nét `strokeWidth={1.75}`, màu theo `currentColor`. Cỡ: 16 (trong chữ), 20 (trong chip), 24 (mặc định, nút tròn), 28 (header máy tính), 32 (ô danh mục), 48–56 (minh hoạ, ảnh thay thế).
 - Mỗi loại hàng có một icon cố định trong `CategoryIcon` (laptop → `Laptop`, gpu → `Gpu`, psu → `PlugZap`…). Dùng icon này ở mọi chỗ hiện loại hàng.
-- Ảnh sản phẩm: ô vuông (`aspect-ratio: 1`), `object-fit: contain`, `mix-blend-mode: multiply` trên `--bg-subtle`, `loading="lazy" decoding="async"` và có `width`/`height`. Ô ảnh trong thẻ vuông, chạm sát mép thẻ (§9.9). Không có ảnh → icon loại hàng 48–56px màu `--fg-icon-soft` giữa ô.
+- Ảnh sản phẩm: ô vuông (`aspect-ratio: 1`), ô không padding; ảnh demo phủ kín ô (`position: absolute; inset: 0; object-fit: cover`), ảnh API `contain` với lề đặt bằng padding trên `<img>` (`data-source="api"`, §9.34), `mix-blend-mode: multiply` trên `--bg-subtle`, `loading="lazy" decoding="async"` và có `width`/`height`. Ô ảnh trong thẻ vuông, chạm sát mép thẻ (§9.9). Không có ảnh → icon loại hàng 48–56px màu `--fg-icon-soft` giữa ô.
 - `alt=""` khi tên sản phẩm đã có ngay cạnh ảnh (tránh đọc lặp).
 
 ## 9. Component dùng chung
@@ -237,6 +236,7 @@ Cột "Trạng thái": ✅ đã có trong code, 📝 chưa làm thành component
 | `StoryBlock` | `shared/components/StoryBlock.tsx` | ✅ |
 | `Carousel`, `CarouselItem` | `shared/components/Carousel.tsx` | ✅ |
 | `ProductCard` | `features/catalog/components/ProductCard.tsx` | ✅ |
+| `ProductImage` (ảnh sản phẩm: ảnh API → ảnh demo → icon) | `features/catalog/components/ProductImage.tsx`; dữ liệu ảnh demo ở `features/catalog/lib/productImages.ts` | ✅ (§9.34; thẻ, trang chi tiết, giỏ, trang Nguồn ảnh) |
 | `StockBadge` | `features/catalog/components/StockBadge.tsx` | ✅ |
 | `CategoryIcon` | `features/catalog/components/CategoryIcon.tsx` | ✅ |
 | `Button` (biến thể, cỡ, đang tải) | `shared/components/Button.tsx`; `buttonClass()` ở `shared/components/buttonClass.ts` cho `<Link>` trông như nút | ✅ (hộp xác nhận; trang cũ vẫn dùng class nút riêng) |
@@ -250,6 +250,11 @@ Cột "Trạng thái": ✅ đã có trong code, 📝 chưa làm thành component
 | `EmptyState` | `shared/components/EmptyState.tsx` | ✅ (dùng ở đơn hàng, giỏ hàng, trang danh sách, 404); thêm prop `title`, `className` cho trang 404 (§9.12) |
 | `ConfirmDialog` | `shared/components/ConfirmDialog.tsx` | ✅ (trang admin, nút xác nhận `primary`); thêm prop `tone="danger"` cho hộp huỷ đơn (§9.14) |
 | `Radio` | `shared/components/Radio.tsx` | ✅ (cột lọc, §9.5) |
+| `AdminLayout` (khung trang quản trị) | `app/AdminLayout.tsx`; khối không có quyền `features/admin/components/AdminForbidden.tsx` | ✅ (§9.29) |
+| `Select` (ô chọn) | `shared/components/Select.tsx` | ✅ (§9.30; trang admin sản phẩm dùng ở #548, #549) |
+| `Switch` (công tắc) | `shared/components/Switch.tsx` | ✅ (§9.31; form sản phẩm admin #549) |
+| `ActionMenu` (nút ba chấm, menu thao tác) | `shared/components/ActionMenu.tsx` | ✅ (§9.32; danh sách sản phẩm admin #548) |
+| `ToastProvider`, `useToast` (thông báo nổi) | `shared/components/Toast.tsx`, `toastContext.ts` | ✅ (§9.33; trang admin sản phẩm #548, #549) |
 | `Breadcrumb` | `shared/components/Breadcrumb.tsx` | ✅ (trang danh sách; trang chi tiết đổi sang khi làm lại, §9.22) |
 | `ProductListCard` | `features/catalog/components/ProductListCard.tsx` | ✅ (trang danh sách, §9.19); dòng thông số ở `features/catalog/lib/specSummary.ts` |
 | `AddToCartButton` (nút thêm 1 món trên thẻ) | `features/cart/components/AddToCartButton.tsx` | ✅ (§9.23) |
@@ -275,10 +280,9 @@ Hai hàng, dính đầu trang (`position: sticky; top: 0; z-index: 210`). Hàng 
 
 | Phần | Giá trị |
 |---|---|
-| Hàng 1 | cao **76px**, padding 16px dọc, lề `--gutter` trong khung `--content-max`; phần tử cao **44px**, cách nhau 12px |
-| Logo | ô 36px nền `--gradient-logo` bo 8px, icon `--hero-ink` + chữ "Black Magic" 22/28/700 trắng; cả cụm là link về `/`. Favicon `apps/web/public/favicon.svg`: ô nền `--bg-chrome`, icon `Sparkles` `--fg-on-primary`; mã màu ghi thẳng trong file (svg không đọc token), đổi token thì sửa cả file này |
-| Cụm giữa | nút "Danh mục" + ô tìm kiếm thành **một cụm** `flex`, gap 12px, `flex: 0 1 872px`, `margin-inline: auto`: cụm **căn giữa khoảng trống** giữa logo và nhóm nút bên phải (màn 1920: nút Danh mục bắt đầu khoảng 440px). Màn hẹp thì ô tìm co lại |
-| Nút "Danh mục" | `<button>` nền `--bg-chrome-strong`, chữ trắng 16/24/500, padding `10px 16px`, bo `--radius-btn` (10px), icon `Menu` 24 + chữ, gap 8px. Mở `CategoryMenu` (§9.18) dạng bảng thả xuống. Có ở mọi trang có header đầy đủ, kể cả trang chủ |
+| Hàng 1 | cao **76px**, padding 16px dọc, lề `--gutter` trong khung `--content-max`; phần tử cao **44px** (trừ logo: huy hiệu cao 56px, vẫn gọn trong hàng 76px), cách nhau 12px |
+| Logo | (#579, 28/11/2026) hai ảnh nền trong suốt hoà vào nền chàm, không khung, không bo: huy hiệu (`assets/logo-mark.webp`, mũ phù thuỷ) cao `--logo-mark` **56px** + chữ tên shop (`assets/logo-name.webp`, "BLACKMAGIC" vàng viền tím) cao `--logo-name` **34px** (điện thoại 36px + 25px), cách 8px; rộng theo tỉ lệ ảnh. Ảnh alt rỗng, cả cụm là link về `/` có `aria-label` "Black Magic, về trang chủ". Ảnh xuất cỡ 2x (huy hiệu 115×112, chữ 250×68, WebP ~11 KB mỗi tệp). Favicon `apps/web/public/favicon.png` (64px): huy hiệu trên nền trong suốt. `apple-touch-icon.png` (180px): huy hiệu giữa nền màu `--bg-chrome`, lề khoảng 12% (iOS tô nền trong suốt thành đen); màu nền nằm sẵn trong ảnh, đổi token `--bg-chrome` thì xuất lại ảnh này |
+| Cụm giữa | chỉ còn ô tìm kiếm (bỏ nút "Danh mục" từ 1280px, #567, 27/11/2026), cụm `flex: 0 1 720px` (bằng ô tìm, trước đây 872px khi còn nút Danh mục, #579), `margin-inline: auto`: ô tìm **căn giữa khoảng trống** giữa logo và nhóm nút bên phải, hai bên cách đều, rộng tối đa 720px. Lối vào loại hàng trên máy tính: cột danh mục ở trang chủ, cột lọc ở `/products`, hàng 2 |
 | Ô tìm kiếm | Theo ảnh tham khảo của Hoàng (11/10/2026), dạng **viên thuốc**: `role="search"`, co giãn, **rộng tối đa 720px**; cao **48px**, nền `--bg-surface-raised` (`#FAFAFA`), **không viền**, bo `--radius-full`, padding `0 6px 0 22px`; chữ 16px `--fg-default`, placeholder "Tìm laptop, card đồ hoạ, RAM…" `--fg-placeholder` (4,54), `maxLength=30`. Nút tìm **tròn 36px nền `#1A1A1A`** (`--fg-default`), icon `Search` 18 trắng, sát phải trong ô, `aria-label="Tìm"`; hover nền `--bg-chrome-strong`. Focus: viền trắng 2px quanh cả ô (`:focus-within`) |
 | Đơn hàng | đầu nhóm nút bên phải; `NavLink` cao 44px, padding `0 10px`, bo 10px, icon `Package` 28 + nhãn 16/24/500, gap 8px; hover nền `--bg-chrome-hover`; trang hiện tại gạch chân 2px trắng dưới nhãn |
 | Đăng nhập | nút mở menu tài khoản, cùng kích thước với Đơn hàng: icon `User` 28 + nhãn + `ChevronDown` 16 (§9.17) |
@@ -290,7 +294,7 @@ Sáu link hàng 2 (nhóm khách theo project-plan, đường dẫn là bộ lọ
 
 | Link | Icon | Tới |
 |---|---|---|
-| Hàng mới về | `Sparkles` | `/products` (mới nhất) |
+| Hàng mới về | `Sparkles` | `/new-arrivals` (trang riêng, 20 món mới nhất; pages/hang-moi-ve.md) |
 | Chơi game | `Gamepad2` | `/products?category=gpu` |
 | Làm văn phòng | `Briefcase` | `/products?category=laptop` |
 | Học lập trình | `CodeXml` | `/products?category=ram` |
@@ -303,7 +307,7 @@ Sáu link hàng 2 (nhóm khách theo project-plan, đường dẫn là bộ lọ
 |---|---|
 | Hàng 1 | cao **56px**, padding `8px` dọc, lề `--gutter`; phần tử 40×40 |
 | Trái | nút menu: ô 40px nền `--bg-chrome-strong`, bo 10px, icon `Menu` 24, `aria-label="Danh mục"`; mở `CategoryMenu` dạng ngăn kéo (§9.18) |
-| Giữa | logo (ô 30px + chữ 18/24/700), căn giữa |
+| Giữa | logo (huy hiệu 36px + chữ tên shop 25px, §9.1), căn giữa |
 | Phải | nút Đăng nhập (chỉ icon `User` 28, mở §9.17) + Giỏ hàng (icon 30). Nút Đơn hàng không ở hàng này (xem ghi chú dưới) |
 | Hàng tìm | ô tìm viên thuốc rộng hết, cao **44px**, padding `0 4px 0 18px`, nút tìm tròn 36px; nằm trong nền chàm, padding `0 var(--gutter) 12px` |
 | Hàng 2 (6 link) | **không hiện** |
@@ -329,9 +333,9 @@ Hàng chip 13 loại hàng trên nền chàm của bản trước **bỏ**: 13 l
 ### 9.2 Footer (`app/Footer`)
 **Cùng màu với header**: nền `--bg-chrome` (chàm), cách nội dung 32px; khung `--content-max` với lề `--gutter`, padding `64px` trên, `32px` dưới (<1280: `40px` / `24px`).
 - Lưới 4 cột `1.4fr 1fr 1fr 1.2fr`, gap `32px 40px` (<1280: 2 cột, cột đầu chiếm cả hàng; gap `24px 16px`).
-- Cột 1: logo (như header, chữ 20px) + đoạn giới thiệu 14/20 `--fg-on-chrome-muted`, rộng tối đa 34 ký tự: "Laptop và linh kiện PC, có gợi ý món thường mua kèm. Dự án thực tập FCAJ 2026, dữ liệu sản phẩm là giả lập."
+- Cột 1: logo (huy hiệu 56px + chữ tên shop 34px, bằng header máy tính) + đoạn giới thiệu 14/20 `--fg-on-chrome-muted`, rộng tối đa 34 ký tự: "Laptop và linh kiện PC, có gợi ý món thường mua kèm. Dự án thực tập FCAJ 2026, dữ liệu sản phẩm là giả lập."
 - Cột 2–4: tiêu đề 16/20/600 trắng, cách danh sách 12px; mục 14/18/500 trắng, cách nhau 8px. "Mua sắm": Tất cả sản phẩm, Hàng mới về, Card đồ hoạ, Laptop. "Tài khoản": Đăng nhập, Tạo tài khoản, Đơn hàng. "Giao hàng và thanh toán": icon `Truck` 18 + "Giao hàng miễn phí mọi đơn"; icon `Banknote` 18 + "Thanh toán khi nhận hàng (COD)" (icon màu `--fg-on-chrome-muted`).
-- Dòng cuối: viền trên 1px `--border-on-chrome-subtle`, padding trên 20px, chữ 12/16/500 `--fg-on-chrome-muted`: "© 2026 Black Magic · Sản phẩm, giá và tồn kho chỉ dùng để demo."
+- Dòng cuối: viền trên 1px `--border-on-chrome-subtle`, padding trên 20px, chữ 12/16/500 `--fg-on-chrome-muted`: "© 2026 Black Magic · Sản phẩm, giá và tồn kho chỉ dùng để demo. Ảnh sản phẩm thuộc về nhà sản xuất · Nguồn ảnh"; "Nguồn ảnh" là link `/image-credits` màu `--fg-on-chrome`, gạch chân (#530).
 - Link gạch chân khi hover; viền focus trắng. Không có mạng xã hội, tổng đài, showroom, chứng nhận (không có trong phạm vi).
 
 ### 9.3 Nút (`Button`, ✅)
@@ -452,7 +456,7 @@ Chốt 11/10/2026 theo **ảnh tham khảo của Hoàng** (bản mẫu 9), thay 
 | Hover | viền `--border-default` + `--shadow-card-hover` (200ms); icon/ảnh trong ô phóng 105% (300ms) |
 | Bấm | cả thẻ bấm được nhờ `::after` của link tiêu đề phủ kín thẻ; chỉ tiêu đề là link thật |
 | Focus | viền focus quanh cả thẻ (`:focus-within`) |
-| Ô ảnh | **vuông, chạm sát mép thẻ** (không padding), nền `--bg-subtle`; ảnh `contain` + `multiply`, lazy. Không có ảnh → icon loại hàng 56px `--fg-icon-soft` giữa ô |
+| Ô ảnh | **vuông, chạm sát mép thẻ** (không padding), nền `--bg-subtle`; ảnh demo phủ kín ô (`cover`); ảnh API `contain` 84% ô (padding 8% trên `<img>`, như trước) + `multiply`, lazy. Không có ảnh → icon loại hàng 56px `--fg-icon-soft` giữa ô |
 | Phần chữ | viền trên 1px `--border-divider`, padding `12px 14px 14px` (<1280: `10px 10px 12px`), xếp dọc gap 8px |
 | Tên | `<h3>` **13/20/600** `--fg-default`, **một dòng**, dài thì cắt `…` (<1280: 12/18) |
 | Dòng cuối | `Price md` bên trái, `StockBadge` cỡ nhỏ bên phải (11/16/600, padding `1px 6px`, bo 4px), `justify-content: space-between`. Dưới 1280px xếp dọc: giá rồi nhãn |
@@ -515,7 +519,7 @@ Khối `<section aria-labelledby>`: `--bg-surface`, viền `--border-divider`, b
 
 ### 9.16 Bố cục tập trung (`FocusLayout` + `MiniHeader`, ✅ đặt hàng; đăng nhập, tạo tài khoản chưa dùng)
 Thay `RootLayout` ở những trang khách cần tập trung hoàn tất một việc: bỏ ô tìm kiếm, nút Danh mục, hàng 2 và các nút bên phải.
-- `MiniHeader`: nền `--bg-chrome`, **không dính**, **không có nút tài khoản** (§9.17), cao 64px (<640: 56px), khung `--content-max` với lề như header; trái là logo (ô 40px + chữ "Black Magic" 20/28/700; <640 chỉ ô logo), là link về `/`; phải là **một** link 14/20/500 `--fg-on-chrome` có icon 20px ("Quay lại giỏ hàng", "Quay lại"), cao 40px, padding `0 8px`, bo 8px, hover nền `--bg-chrome-hover`. Không có đường kẻ ở đáy.
+- `MiniHeader`: nền `--bg-chrome`, **không dính**, **không có nút tài khoản** (§9.17), cao 64px (<640: 56px), khung `--content-max` với lề như header; trái là logo (huy hiệu 44px + chữ tên shop 26px; <640 chỉ huy hiệu), là link về `/`; phải là **một** link 14/20/500 `--fg-on-chrome` có icon 20px ("Quay lại giỏ hàng", "Quay lại"), cao 40px, padding `0 8px`, bo 8px, hover nền `--bg-chrome-hover`. Không có đường kẻ ở đáy.
 - Vẫn có link "Bỏ qua tới nội dung chính", `<main id="main">` và `Footer`.
 - Bấm logo khi đang điền form không hỏi lại (form ngắn, dữ liệu món đã lưu `sessionStorage`).
 
@@ -566,17 +570,16 @@ Nội dung **khi đã đăng nhập**:
 
 **Không có:** ảnh đại diện, phương thức thanh toán, danh sách yêu thích, hỗ trợ, quyền lợi "miễn phí vận chuyển" (mọi đơn đều miễn phí, ordering BR-06). Trang tài khoản (đổi username, đổi mật khẩu) có từ 16/11/2026, vào bằng mục "Tài khoản của tôi".
 
-### 9.18 Menu danh mục (`CategoryMenu`, ✅; trang chủ và nút "Danh mục")
-Theo kiểu menu danh mục cột trái của trang tham khảo. Một danh sách 13 loại hàng (`CATEGORIES`, cùng thứ tự với `CategoryIcon`), dùng ở 3 chỗ:
+### 9.18 Menu danh mục (`CategoryMenu`, ✅; trang chủ và nút menu dưới 1280px)
+Theo kiểu menu danh mục cột trái của trang tham khảo. Một danh sách 13 loại hàng (`CATEGORIES`, cùng thứ tự với `CategoryIcon`), dùng ở 2 chỗ (bảng thả xuống của nút "Danh mục" từ 1280px đã bỏ ở #567):
 
 | Chỗ | Dạng |
 |---|---|
 | Trang chủ ≥1280 | **luôn hiện** ở cột trái hàng đầu trang (trang-chu.md §3.1) |
-| Nút "Danh mục" trên header ≥1280 (mọi trang) | bảng thả xuống ngay dưới nút, cách 12px, cùng kiểu vùng tối và cách đóng như menu tài khoản (§9.17) |
 | Nút menu trên header <1280 | ngăn kéo trượt từ trái, rộng `min(320px, 85vw)`, cao hết màn, nền `--bg-surface`, `--shadow-lg`, vùng tối `--scrim`; trên cùng có nút × và link "Đơn hàng" (icon `Package`), dưới là 13 loại hàng |
 
 Hình dạng danh sách:
-- Khung rộng 300px (trang chủ) hoặc 300px (bảng thả xuống), nền `--bg-surface`, viền 1px `--border-divider`, bo 12px, padding 8px.
+- Khung rộng 300px (trang chủ), nền `--bg-surface`, viền 1px `--border-divider`, bo 12px, padding 8px.
 - Mỗi mục là link tới `/products?category=…`: cao 36px, padding `4px 8px`, bo 8px, gap 12px; ô icon 28×28 nền `--bg-primary-tint-2`, bo 4px, `CategoryIcon` 20 `--fg-primary`; chữ 14/18/500 `--fg-heading`; `ChevronRight` 16 `--fg-icon-soft` sát phải.
 - Hover nền `--bg-primary-tint`. Loại đang xem (`aria-current="page"`): nền `--bg-primary-tint-2`, chữ `--fg-primary` đậm 600.
 - `<nav aria-label="Danh mục">` + `<ul>`.
@@ -589,7 +592,7 @@ Chốt 13/10/2026 (bản mẫu trang danh sách, kiểu thẻ của trang tham k
 | Phần | Giá trị |
 |---|---|
 | Thẻ | `<article>`, `position: relative; display: flex; flex-direction: column; gap: 8px; height: 100%` |
-| Ô ảnh | `aspect-ratio: 259 / 236`, nền `--bg-subtle`, bo `--radius-lg` (8px), padding `28px 8px 8px`, ảnh `contain` + `multiply`, lazy; không có ảnh → `CategoryIcon` 64px `--fg-icon-soft` giữa ô |
+| Ô ảnh | `aspect-ratio: 259 / 236`, nền `--bg-subtle`, bo `--radius-lg` (8px), không padding (trước đây `28px 8px 8px`), ảnh demo phủ kín ô (`cover`, cắt khoảng 4,4% trên dưới, nằm trong lề dọc 5% của ảnh), nhãn tồn kho nổi trên ảnh (`z-index: 1`); ảnh API `contain` với padding `28px 8px 8px` trên `<img>` như trước, nhãn nằm ở dải 28px phía trên nên không che sản phẩm; cả hai `multiply`, lazy; không có ảnh → `CategoryIcon` 64px `--fg-icon-soft` giữa ô |
 | Nhãn tồn kho | `StockBadge` cỡ thường (12/18/500) ở góc trên trái ô ảnh, cách mép 8px (`position: absolute`) |
 | Hãng | 13/20/700 `--fg-default`, cách ô ảnh 12px (gap 8 + margin 4) |
 | Tên | `<h3>` 14/20/400 `--fg-default`, **tối đa 2 dòng** (`-webkit-line-clamp: 2`, `min-height: 40px`). Link tên có `::after` phủ kín thẻ để cả thẻ bấm được |
@@ -790,12 +793,73 @@ Chốt 16/11/2026 ([pages/tai-khoan.md](pages/tai-khoan.md)). Một danh sách m
 ### 9.28 Ô mã QR (trang bật xác thực hai lớp)
 Chốt 18/11/2026 ([pages/tai-khoan.md](pages/tai-khoan.md) 3.4). Ô vuông **176px** (gồm padding và viền), padding **12px** (ảnh QR 150px), nền `--bg-surface`, viền 1px `--border-divider`, bo `--radius-xl`. Ảnh tạo trong trình duyệt bằng thư viện `qrcode` (`toDataURL`), chỉ nạp ở trang này. Đang tạo mã: khung chờ cùng cỡ, không nhảy bố cục. Chỉ là kích thước bố cục của một trang nên ghi số thẳng trong CSS module, không thêm token.
 
+### 9.29 Khung trang quản trị (`AdminLayout`, ✅; mọi trang `/admin/*`)
+Chốt 25/11/2026 (#542, [pages/admin-don-hang.md](pages/admin-don-hang.md)). Route `admin` có `handle.chrome = 'admin'`: `RootLayout` vẽ `app/AdminLayout.tsx` thay header, hàng danh mục và footer của cửa hàng. Chỉ dùng token có sẵn.
+
+| Phần | Giá trị |
+|---|---|
+| Thanh trên | cao 56px, rộng hết màn, dính đầu trang (z-index 210 như header), nền `--bg-surface`, viền dưới 1px `--border-divider`, padding `0 16px` (≥960: `0 24px`). Trái: link về `/admin` gồm huy hiệu logo cao 32px (ảnh `assets/logo-mark.webp`, #579; nền trắng nên không dùng ảnh chữ tên shop), chữ "Black Magic" 18/24/700 `--fg-heading` (ẩn dưới 640px), chip "Quản trị" (nền `--bg-primary-tint`, chữ 14/18/600 `--fg-primary`, bo `--radius-full`). Phải: link "Về cửa hàng" (icon `Store` 20 + chữ 14/20/500; dưới 640px chỉ icon, chữ cho trình đọc màn hình) và menu tài khoản §9.17 (thanh đổi biến `--fg-on-chrome`, `--bg-chrome-hover` sang màu cho nền trắng). Không đường dẫn |
+| Cột trái (≥960) | rộng 232px, nền `--bg-surface`, viền phải 1px `--border-divider`, dính dưới thanh trên, cao `100vh − 56px`, padding `16px 12px`. `<nav aria-label="Quản trị">` chia nhóm; nhãn nhóm chữ hoa 12/16/600 `--fg-subdued`, padding `0 12px`. Mục: link cao 40px, padding `0 12px`, bo `--radius-lg`, icon 20 + chữ 14/20/500 `--fg-default`; hover `--bg-transparent-hover`; mục hiện tại (`aria-current="page"`, `NavLink`) nền `--bg-primary-tint`, chữ `--fg-primary` 600 |
+| Nhóm, mục | "Bán hàng": Đơn hàng (`Receipt`, `/admin`). "Danh mục": Sản phẩm (`Package`, `/admin/products`), ẩn tới khi có trang. Không số đếm (API không trả tổng số) |
+| Dưới 960px | không ngăn kéo: các mục thành hàng chip (kiểu chip đang chọn §6, có icon) dính ngay dưới thanh trên, nền `--bg-surface`, viền dưới, padding `8px 16px`, cuộn ngang khi tràn; nhãn nhóm ẩn |
+| Vùng nội dung | `<main id="main">`, tối đa 1440px, padding `24px 16px 40px` (≥960: `24px 32px 40px`), nền `--bg-canvas`. Đầu trang: h1 24/32/700 + câu mô tả 14/18 `--fg-muted`; nút chính (nếu có) bên phải |
+| Kiểm quyền | chưa đăng nhập → `/login`; không thuộc nhóm `admin` hoặc đọc hồ sơ lỗi → khối rỗng §9.12 "Bạn không có quyền xem trang này." + "Về trang chủ", không vẽ cột trái; admin chưa bật xác thực hai lớp → `/account/two-factor` với `from` là đường dẫn đầy đủ, bật xong quay lại đó. Đang đọc phiên hoặc trạng thái MFA: "Đang tải…" |
+
+### 9.30 Ô chọn (`Select`, ✅)
+Chốt 25/11/2026 (#547). `<select>` gốc của trình duyệt (bàn phím, trình đọc màn hình, bảng chọn của điện thoại có sẵn), cùng hình dạng với `Field` (§9.4): cao 40px (`size="lg"` 48px), padding `0 12px`, nền `--bg-surface-raised`, viền 1px `--border-input`, bo `--radius-lg`, mũi tên mặc định (`color-scheme: light`), chữ 16px trên điện thoại. Nhãn, dấu `*`, dòng lỗi (`aria-invalid`, `aria-describedby`, icon `CircleAlert`) và gợi ý như `Field`. Prop `hideLabel`: nhãn chỉ cho trình đọc màn hình (`sr-only`), dùng ở thanh công cụ khi ô đã rõ nghĩa; form luôn hiện nhãn. Vô hiệu: chữ `--fg-disabled`, con trỏ `not-allowed`.
+
+### 9.31 Công tắc (`Switch`, ✅)
+Chốt 25/11/2026 (#547). Một hàng: bên trái nhãn 14/20/600 `--fg-heading` + dòng mô tả 12/18 `--fg-subdued` (tuỳ chọn); bên phải công tắc.
+
+| Phần | Giá trị |
+|---|---|
+| Nút | `<button type="button" role="switch" aria-checked>`, tên đọc từ nhãn (`aria-labelledby`), mô tả nối bằng `aria-describedby`. Bấm, Space, Enter đổi trạng thái |
+| Rãnh | 44×24px, bo `--radius-full`; tắt nền `--border-input` (hover `--border-default`); bật nền `--bg-primary` (hover `--bg-primary-hover`) |
+| Núm | tròn 18px nền `--bg-surface`, `--shadow-sm`, cách mép 3px; bật thì trượt sang phải 20px, `--dur-fast` `--ease-standard`; `prefers-reduced-motion` thì đổi ngay |
+| Vô hiệu | opacity .4, `not-allowed` |
+
+Dùng cho lựa chọn có/không áp dụng khi lưu form (vd. "Đang bán" ở form sản phẩm admin). Không dùng thay checkbox trong danh sách nhiều lựa chọn.
+
+### 9.32 Menu thao tác (`ActionMenu`, ✅)
+Chốt 25/11/2026 (#547). Nút ba chấm mở danh sách thao tác của một dòng (vd. danh sách sản phẩm admin), theo mẫu "menu button" của ARIA.
+
+| Phần | Giá trị |
+|---|---|
+| Nút | vuông 32×32 kiểu nút phụ `sm` (§9.3): viền `--border-default`, nền `--bg-surface-raised`, bo `--radius-lg`, icon `MoreHorizontal` 20; hover và khi mở nền `--bg-surface-pressed`. `aria-label` kèm tên đối tượng ("Thao tác khác: {tên}"), `aria-haspopup="menu"`, `aria-expanded`, `aria-controls` |
+| Menu | `role="menu"`, nổi dưới nút cách 4px, canh mép phải, rộng tối thiểu 220px, padding 6px, nền `--bg-surface`, viền `--border-divider`, bo `--radius-xl`, `--shadow-lg` |
+| Mục | `role="menuitem"`, cao 36px, padding `0 10px`, bo `--radius-md`, icon 18 `--fg-muted` + chữ 14/20; hover và focus nền `--bg-transparent-hover` (viền focus nằm trong mục). Mục `tone="danger"` chữ và icon `--fg-danger`. `separatorBefore` kẻ vạch 1px `--border-divider` cách 6px |
+| Bàn phím | Enter, Space, bấm, mũi tên xuống: mở và focus mục đầu; mũi tên lên trên nút: mở và focus mục cuối. Trong menu: mũi tên lên, xuống đi vòng; Home, End; Esc đóng và trả focus về nút; Tab đóng |
+| Đóng | chọn mục: đóng, trả focus về nút rồi chạy thao tác (thao tác mở hộp thoại thì hộp thoại tự lấy focus). Bấm ra ngoài: đóng, focus ở chỗ vừa bấm |
+
+### 9.33 Thông báo nổi (`ToastProvider`, `useToast`, ✅)
+Chốt 25/11/2026 (#547). Báo kết quả một thao tác vừa xong mà không chặn trang (vd. "Đã ẩn "{tên}" khỏi cửa hàng."). Lỗi cần người dùng sửa thì vẫn dùng `Alert` (§9.13) hoặc lỗi dưới ô.
+
+| Phần | Giá trị |
+|---|---|
+| Vị trí | `position: fixed`, góc dưới phải cách 24px; dưới 640px rộng hết, cách mép 16px. Lớp trên header và ngăn kéo (`z-index` 400), dưới hộp thoại `<dialog>`. Trang có thanh dính đáy (vd. form sản phẩm admin) gọi `useToastOffset(ref thanh)`: đặt `--toast-offset-bottom` trên `<html>` bằng chiều cao thanh để thông báo đứng trên thanh, không che nút; rời trang thì gỡ |
+| Khối | nền `--fg-heading`, chữ `--fg-on-primary` 14/20/500, padding `12px 8px 12px 16px`, bo `--radius-xl`, `--shadow-lg`, rộng tối đa 480px; hiện bằng mờ dần + trượt lên 8px trong `--dur-base` (`prefers-reduced-motion`: hiện ngay) |
+| Nút đóng | 32×32 trong suốt, icon `X` 18 màu chữ, `aria-label="Đóng thông báo"`; hover nền chữ trộn 16%; viền focus `--focus-ring-on-chrome` |
+| Đọc | vùng `role="status"` (`aria-live="polite"`) luôn có trên trang, không dời focus của người dùng |
+| Thời gian | tự ẩn sau 5 giây; rê chuột hoặc focus vào thông báo thì dừng, rời ra thì đếm lại 5 giây. Một lúc một thông báo, câu mới thay câu cũ |
+| Dùng | `ToastProvider` đặt một lần ở cấp trang (vd. trang admin sản phẩm); con gọi `useToast().show(câu)` |
+
+### 9.34 Ảnh sản phẩm (`ProductImage`, ✅)
+Chốt 27/11/2026 (#530, [pages/nguon-anh.md](pages/nguon-anh.md)).
+
+| Phần | Giá trị |
+|---|---|
+| Nguồn ảnh | 1. `imageUrl` từ API (admin đặt, luôn ưu tiên); 2. ảnh demo `/product-images/<productId>.webp` nếu món có trong `PRODUCT_IMAGE_CREDITS` (104 món của seed); 3. `fallback` |
+| Ảnh lỗi | Nguồn đang dùng tải lỗi thì thử nguồn sau; hết nguồn thì hiện `fallback`: `CategoryIcon` ở thẻ, trang chi tiết, trang Nguồn ảnh; icon `Package` ở dòng giỏ hàng |
+| Ảnh demo | 600×600 WebP, không EXIF. Cắt sát sản phẩm (bỏ bóng mờ, vạch mảnh của ảnh gốc), căn giữa với lề ngang 4% và lề dọc 5% (sản phẩm tối đa 552×540). Nền theo ảnh gốc: trắng hoặc trong suốt → nền trắng; nền màu đồng nhất (7 ảnh: 6 xám nhạt, 1 tối) → tô kín bằng màu nền đó. Tổng khoảng 2,1 MB, nằm ở `apps/web/public/product-images/` (Vite chép nguyên, không vào gói JS) |
+| Hiển thị | Giữ `width`, `height`, `loading`, `fetchPriority` của từng chỗ dùng. `<img>` có `data-source` theo nguồn đang hiện (`api` hoặc `demo`). Ô không padding, ảnh `position: absolute; inset: 0`. Ảnh demo (`demo`): `object-fit: cover`, lề nằm trong ảnh. Ảnh API (`api`, admin tải lên, mọi tỉ lệ): `object-fit: contain` và lề cũ đặt bằng padding trên `<img>`: thẻ trang chủ 8% (ảnh 84% ô), thẻ danh sách `28px 8px 8px`, trang chi tiết 24px, giỏ hàng 8px. Ảnh nền trắng trên ô `--bg-subtle` dùng `mix-blend-mode: multiply` để nền trắng hoà vào ô |
+| Ghi nguồn | Không ghi chú dưới ảnh. Ảnh thuộc về nhà sản xuất, ghi ở dòng cuối footer và trang Nguồn ảnh |
+
 ## 10. Token sẽ thêm khi cần
 
 **Đã đưa vào `tokens.css` (đổi giao diện 11/10/2026):**
 - Thêm: `--bg-subtle`, `--bg-chrome-strong`, `--bg-primary-tint-2`, `--fg-heading`, `--fg-icon-soft`, `--fg-price`, `--hero-ink`, `--radius-btn`, `--shadow-card-hover`, `--shadow-glass`, `--radius-2xl`, `--shadow-sm`.
 - Đổi giá trị: mọi màu ở §2 (tím → chàm, nền và chữ theo bảng mới), bóng ở §4, `--font-sans` sang Inter, thang chữ ở §3.
-- Bỏ: `--bg-image-plate` (thay bằng `--bg-subtle`), `--glow-primary` (nút chính chỉ tối đi khi hover), `--gradient-line`, `--bg-primary-tint-hover` (thay bằng `--bg-primary-tint-2`).
+- Bỏ: `--gradient-logo` (logo thành ảnh nền trong suốt, #579), `--bg-image-plate` (thay bằng `--bg-subtle`), `--glow-primary` (nút chính chỉ tối đi khi hover), `--gradient-line`, `--bg-primary-tint-hover` (thay bằng `--bg-primary-tint-2`).
 - `--radius-xl` đổi 16 → 12px. Chỗ đang bo 16px giữ nguyên bằng `--radius-2xl`; thẻ sản phẩm, menu danh mục, hero, ô thông tin chuyển sang `--radius-xl` khi làm lại các component đó.
 
 **Đã đưa vào `tokens.css` khi làm trang danh sách (chốt 13/10/2026):** `--scrollbar-size` 10px, `--scrollbar-thumb` `#D4D4D4`, `--scrollbar-thumb-area-hover` `#A3A3A3`, `--scrollbar-thumb-hover` `#737373`, `--scrollbar-track` `transparent` (§4 Thanh cuộn). Giá trị trỏ vào token màu đã có (`--border-default`, `--fg-icon-soft`, `--fg-subdued`), không thêm màu mới.

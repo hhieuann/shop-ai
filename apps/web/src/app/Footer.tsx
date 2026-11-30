@@ -5,7 +5,7 @@ import styles from './Footer.module.css';
 
 const SHOP_LINKS = [
   { label: 'Tất cả sản phẩm', to: '/products' },
-  { label: 'Hàng mới về', to: '/products?sort=newest' },
+  { label: 'Hàng mới về', to: '/new-arrivals' },
   { label: 'Card đồ hoạ', to: '/products?category=gpu' },
   { label: 'Laptop', to: '/products?category=laptop' },
 ];
@@ -70,7 +70,8 @@ export function Footer({ flush = false }: { flush?: boolean }) {
           </div>
         </div>
         <p className={styles.legal}>
-          © 2026 Black Magic · Sản phẩm, giá và tồn kho chỉ dùng để demo.
+          © 2026 Black Magic · Sản phẩm, giá và tồn kho chỉ dùng để demo. Ảnh sản phẩm thuộc về nhà
+          sản xuất · <Link to="/image-credits">Nguồn ảnh</Link>
         </p>
       </div>
     </footer>
