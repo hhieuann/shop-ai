@@ -45,7 +45,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -80,7 +80,7 @@ jobs:
       - name: Chưa có code Python
         if: hashFiles('data/pyproject.toml') == ''
         run: echo "Chưa có data/pyproject.toml, bỏ qua."
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: hashFiles('data/pyproject.toml') != ''
         with:
           working-directory: data
@@ -119,7 +119,7 @@ jobs:
             ghcr.io/gitleaks/gitleaks:v8.30.1 \
             git /repo --redact --verbose --log-opts="$BASE_SHA..$HEAD_SHA"
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - name: Thư viện npm có lỗ hổng High hoặc Critical
@@ -140,7 +140,7 @@ jobs:
         run: echo "Chưa có infra/cdk.json, bỏ qua."
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         if: hashFiles('infra/cdk.json') != ''
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: hashFiles('infra/cdk.json') != ''
         with:
           node-version-file: .nvmrc
@@ -156,7 +156,7 @@ jobs:
         run: pnpm --filter infra run synth
       - name: Đăng nhập AWS bằng role chỉ đọc
         if: hashFiles('infra/cdk.json') != '' && vars.DEPLOY_ENABLED == 'true' && github.event.pull_request.head.repo.full_name == github.repository
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_DIFF_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
